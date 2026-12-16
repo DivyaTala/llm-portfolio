@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divya Shree Tala · VLSI &amp; Verification Automation</title>
+<meta name="description" content="Portfolio of LLM-driven verification automation and Python agent projects.">
+<style>
+  :root { --fg:#1a1a1a; --muted:#666; --line:#e6e6e6; --bg:#fff; --accent:#1f4fd8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:72px 24px 96px; }
+  h1 { font-size:2rem; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin:56px 0 8px; font-weight:600; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .intro { max-width:620px; }
+  .proj { border-top:1px solid var(--line); padding:24px 0; }
+  .proj:last-child { border-bottom:1px solid var(--line); }
+  .proj h3 { margin:0 0 2px; font-size:1.15rem; }
+  .meta { color:var(--muted); font-size:.9rem; margin:0 0 10px; }
+  .proj p { margin:6px 0; }
+  .tags { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tags span { font-size:.78rem; border:1px solid var(--line); border-radius:999px; padding:1px 10px; color:var(--muted); }
+  .stat { font-weight:600; }
+  footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
+  nav a { margin-right:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Divya Shree Tala</h1>
+  <p class="sub">Graduate student, Arizona State University · VLSI design &amp; verification</p>
+  <nav>
+    <a href="https://github.com/DivyaTala">GitHub</a>
+    <a href="https://www.linkedin.com/in/divya-shree-tala">LinkedIn</a>
+    <a href="resume.pdf">Resume</a>
+  </nav>
+
+  <h2>About</h2>
+  <p class="intro">I build tools that apply large language models to chip design and verification work: agents that write SystemVerilog testbenches and check them with a simulator, and Python pipelines that coordinate several models. The projects below are the coursework where I used LLM APIs directly.</p>
+
+  <h2>Verification automation</h2>
+
+  <div class="proj">
+    <h3>Testbench-generation agent (Hugging Face API)</h3>
+    <p class="meta">Automation course · Mini Project 2, Phase 1</p>
+    <p>An agent that reads a natural-language spec plus 31 RTL implementations, where exactly one is correct. It asks Qwen2.5-Coder-14B for a testbench, runs it in Icarus Verilog, and refines it over several iterations until it passes the correct design and fails the other 30.</p>
+    <div class="tags"><span>Python</span><span>Hugging Face Inference API</span><span>Qwen2.5-Coder-14B</span><span>iverilog</span><span>SystemVerilog</span></div>
+    <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/automation_phase1_hf_agent">Code</a></p>
+  </div>
+
+  <div class="proj">
+    <h3>Local testbench agent (Ollama)</h3>
+    <p class="meta">Automation course · Mini Project 2, Phase 2</p>
+    <p>The same task run fully offline with Qwen2.5-Coder-14B through Ollama. A system prompt enforces self-checking testbenches with explicit port connections, PASS/FAIL counts and a clean finish. An extra timing script reports model load and generation time.</p>
+    <div class="tags"><span>Python</span><span>Ollama</span><span>Qwen2.5-Coder-14B</span><span>SystemVerilog</span></div>
+    <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/automation_phase2_qwen_ollama">Code</a></p>
+  </div>
+
+  <div class="proj">
+    <h3>Codex-driven testbench generator</h3>
+    <p class="meta">Automation course</p>
+    <p>A Python wrapper that turns a Markdown design spec into a Verilog or SystemVerilog testbench by driving the Codex CLI, with prompt templates and a project instruction file that fix the output format.</p>
+    <div class="tags"><span>Python</span><span>Codex CLI</span><span>Prompt design</span></div>
+    <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/automation_codex_tb_generator">Code</a></p>
+  </div>
+
+  <h2>Python and multi-agent systems</h2>
+
+  <div class="proj">
+    <h3>Agent-based blind image labeling</h3>
+    <p class="meta">Python course · Final project</p>
+    <p>Eight parallel labeling agents (<code>llama4-scout-17b</code>) name objects in 1,000 CIFAR-10 images with no class list. A unifier agent (<code>gpt-oss-120b</code>) merges synonyms into one shared vocabulary each round, and a mapper agent matches the result to the true classes for scoring. All calls go through the ASU AI API with an OpenAI-compatible client.</p>
+    <p><span class="stat">90.3%</span> accuracy with agents vs <span class="stat">65.2%</span> for independent labeling, in 3.5 minutes.</p>
+    <div class="tags"><span>Python</span><span>ASU AI API</span><span>Multi-agent</span><span>Threaded requests</span><span>Prompt engineering</span></div>
+    <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/python_final_agent_labeling">Code</a></p>
+  </div>
+
+  <div class="proj">
+    <h3>MNIST classification with a vision LLM</h3>
+    <p class="meta">Python course · Project 5</p>
+    <p>Classifies MNIST digits by sending images to a vision model (<code>gemma4-31b-it</code>) through the ASU AI API, using base64 image inputs and parallel batches to measure accuracy and runtime on 1,000 and 1,100 images.</p>
+    <div class="tags"><span>Python</span><span>ASU AI API</span><span>Vision LLM</span><span>concurrent.futures</span></div>
+    <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/python_project5_mnist">Code</a></p>
+  </div>
+
+  <footer>API keys are read from environment variables and are not stored in any repository.</footer>
+</main>
+</body>
+</html>
