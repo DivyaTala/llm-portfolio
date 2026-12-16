@@ -6,36 +6,55 @@
 <title>Divya Shree Tala · VLSI &amp; Verification Automation</title>
 <meta name="description" content="Portfolio of LLM-driven verification automation and Python agent projects.">
 <style>
-  :root { --fg:#1a1a1a; --muted:#666; --line:#e6e6e6; --bg:#fff; --accent:#1f4fd8; }
+  :root { --fg:#16202e; --muted:#5b6778; --line:#e3e8ef; --bg:#f6f8fb; --card:#fff; --navy:#0b1f3a; --accent:#2563eb; --teal:#0ea5a4; --amber:#f59e0b; }
   * { box-sizing:border-box; }
-  body { margin:0; font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--fg); background:var(--bg); }
-  main { max-width:760px; margin:0 auto; padding:72px 24px 96px; }
-  h1 { font-size:2rem; margin:0 0 4px; letter-spacing:-.01em; }
-  .sub { color:var(--muted); margin:0 0 28px; }
-  h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin:56px 0 8px; font-weight:600; }
+  body { margin:0; font:17px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--fg); background:var(--bg); }
   a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
-  .intro { max-width:620px; }
-  .proj { border-top:1px solid var(--line); padding:24px 0; }
-  .proj:last-child { border-bottom:1px solid var(--line); }
+  .hero { background:var(--navy); color:#fff; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:32px 32px; }
+  .hero-in { position:relative; max-width:860px; margin:0 auto; padding:64px 24px 56px; display:flex; gap:32px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .hero h1 { font-size:2.4rem; margin:0 0 6px; letter-spacing:-.02em; }
+  .hero .sub { color:#a9bbd6; margin:0 0 22px; }
+  .hero nav a { display:inline-block; color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 16px; margin:0 8px 8px 0; font-size:.95rem; }
+  .hero nav a:hover { background:var(--accent); border-color:var(--accent); text-decoration:none; }
+  .chip { width:200px; height:200px; flex:none; }
+  main { max-width:860px; margin:0 auto; padding:40px 24px 80px; }
+  h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); margin:44px 0 14px; font-weight:700; display:flex; align-items:center; gap:10px; }
+  h2::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--accent),transparent); }
+  .intro { max-width:680px; margin-top:0; }
+  .proj { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:20px 22px; margin:0 0 16px; box-shadow:0 1px 2px rgba(16,32,60,.04); transition:transform .15s, box-shadow .15s; }
+  .proj:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(16,32,60,.09); }
+  .sec-ai .proj { border-left-color:var(--teal); }
+  .sec-emb .proj { border-left-color:var(--amber); }
   .proj h3 { margin:0 0 2px; font-size:1.15rem; }
   .meta { color:var(--muted); font-size:.9rem; margin:0 0 10px; }
   .proj p { margin:6px 0; }
-  .tags { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
-  .tags span { font-size:.78rem; border:1px solid var(--line); border-radius:999px; padding:1px 10px; color:var(--muted); }
-  .stat { font-weight:600; }
-  footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
-  nav a { margin-right:18px; }
+  .tags { margin-top:12px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tags span { font-size:.78rem; background:#eaf1ff; color:#1d4ed8; border-radius:999px; padding:2px 11px; font-weight:500; }
+  .sec-ai .tags span { background:#e1f6f5; color:#0b7a79; }
+  .sec-emb .tags span { background:#fef3dc; color:#a16207; }
+  .stat { font-weight:700; color:var(--accent); }
+  code { background:#eef2f7; padding:1px 6px; border-radius:4px; font-size:.9em; }
+  footer { margin-top:48px; color:var(--muted); font-size:.9rem; text-align:center; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Divya Shree Tala</h1>
-  <p class="sub">Graduate student, Arizona State University · VLSI design &amp; verification</p>
-  <nav>
+<header class="hero"><div class="hero-in"><div><h1>Divya Shree Tala</h1><p class="sub">Graduate student, Arizona State University · VLSI design &amp; verification</p><nav>
     <a href="https://github.com/DivyaTala">GitHub</a>
     <a href="https://www.linkedin.com/in/divya-shree-tala">LinkedIn</a>
     <a href="resume.pdf">Resume</a>
-  </nav>
+  </nav></div><svg class="chip" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g stroke="#3b82f6" stroke-width="3" stroke-linecap="round">
+    <path d="M70 20v30M100 20v30M130 20v30M70 150v30M100 150v30M130 150v30M20 70h30M20 100h30M20 130h30M150 70h30M150 100h30M150 130h30"/>
+  </g>
+  <g fill="#3b82f6"><circle cx="70" cy="16" r="5"/><circle cx="100" cy="16" r="5"/><circle cx="130" cy="16" r="5"/><circle cx="70" cy="184" r="5"/><circle cx="100" cy="184" r="5"/><circle cx="130" cy="184" r="5"/><circle cx="16" cy="70" r="5"/><circle cx="16" cy="100" r="5"/><circle cx="16" cy="130" r="5"/><circle cx="184" cy="70" r="5"/><circle cx="184" cy="100" r="5"/><circle cx="184" cy="130" r="5"/></g>
+  <rect x="50" y="50" width="100" height="100" rx="12" fill="#112a4d" stroke="#60a5fa" stroke-width="3"/>
+  <rect x="68" y="68" width="64" height="64" rx="6" fill="#0b1f3a" stroke="#0ea5a4" stroke-width="2"/>
+  <path d="M80 100h14l6-14 8 28 6-14h6" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="58" r="3" fill="#60a5fa"/>
+</svg></div></header>
+<main>
 
   <h2>About</h2>
   <p class="intro">I build tools that apply large language models to chip design and verification work: agents that write SystemVerilog testbenches and check them with a simulator, and Python pipelines that coordinate several models. The projects below are coursework where I used LLM APIs directly, plus my undergraduate embedded speech project.</p>
@@ -74,6 +93,7 @@
     <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/mcp_sim_server">Code</a></p>
   </div>
 
+  <div class="sec-ai">
   <h2>Python and multi-agent systems</h2>
 
   <div class="proj">
@@ -93,6 +113,8 @@
     <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/python_project5_mnist">Code</a></p>
   </div>
 
+  </div>
+  <div class="sec-emb">
   <h2>Embedded and speech</h2>
 
   <div class="proj">
@@ -104,6 +126,7 @@
     <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/embedded_voice_assistant_bot">Write-up</a></p>
   </div>
 
+  </div>
   <footer>API keys are read from environment variables and are not stored in any repository.</footer>
 </main>
 </body>
