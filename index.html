@@ -90,9 +90,10 @@
   <div class="proj">
     <h3>Voice assistant bot for a restaurant (Raspberry Pi)</h3>
     <p class="meta">BMS College of Engineering · Undergraduate major project · 2023&ndash;2024</p>
-    <p>A bot that takes restaurant orders and answers menu questions by voice, running on a Raspberry Pi 3 B+. I built it in three tested phases: a text chatbot, then spoken replies, then full speech-to-speech ordering with the transcript and running bill shown on screen. A Keras network classifies the customer's intent from stemmed words (NLTK), and the menu (cost, ingredients, spiciness, calories) is handled as JSON with pandas. Common replies are pre-generated to cut speech delay. The Pi was set up and accessed over SSH and VNC.</p>
+    <p>A bot that takes restaurant orders and answers menu questions by voice, running on a Raspberry Pi 3 B+. I built it in three tested phases: a text chatbot, then spoken replies, then full speech-to-speech ordering with the transcript and running bill shown on screen. A Keras network classifies the customer's intent from stemmed words (NLTK), and the menu (cost, ingredients, spiciness, calories) is handled as JSON with pandas. Common replies are pre-generated to cut speech delay. The recognizer uses Google's Web Speech API. I chose the Pi over an Arduino or microcontroller for its processing power, full Linux OS and Python library support, and set it up over SSH and VNC. Known limits: it needs an internet connection and works on a fixed menu.</p>
     <p><span class="stat">99%</span> answer accuracy on the text model for menu enquiries.</p>
     <div class="tags"><span>Python</span><span>Raspberry Pi 3 B+</span><span>TensorFlow / Keras</span><span>NLTK</span><span>Speech recognition</span><span>gTTS</span></div>
+    <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/embedded_voice_assistant_bot">Write-up</a></p>
   </div>
 
   <footer>API keys are read from environment variables and are not stored in any repository.</footer>
