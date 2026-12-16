@@ -38,7 +38,7 @@
   </nav>
 
   <h2>About</h2>
-  <p class="intro">I build tools that apply large language models to chip design and verification work: agents that write SystemVerilog testbenches and check them with a simulator, and Python pipelines that coordinate several models. The projects below are the coursework where I used LLM APIs directly.</p>
+  <p class="intro">I build tools that apply large language models to chip design and verification work: agents that write SystemVerilog testbenches and check them with a simulator, and Python pipelines that coordinate several models. The projects below are coursework where I used LLM APIs directly, plus my undergraduate embedded speech project.</p>
 
   <h2>Verification automation</h2>
 
@@ -83,6 +83,16 @@
     <p>Classifies MNIST digits by sending images to a vision model (<code>gemma4-31b-it</code>) through the ASU AI API, using base64 image inputs and parallel batches to measure accuracy and runtime on 1,000 and 1,100 images.</p>
     <div class="tags"><span>Python</span><span>ASU AI API</span><span>Vision LLM</span><span>concurrent.futures</span></div>
     <p class="meta"><a href="https://github.com/DivyaTala/llm-portfolio/tree/main/python_project5_mnist">Code</a></p>
+  </div>
+
+  <h2>Embedded and speech</h2>
+
+  <div class="proj">
+    <h3>Voice assistant bot for a restaurant (Raspberry Pi)</h3>
+    <p class="meta">BMS College of Engineering · Undergraduate major project · 2023&ndash;2024</p>
+    <p>A bot that takes restaurant orders and answers menu questions by voice, running on a Raspberry Pi 3 B+. I built it in three tested phases: a text chatbot, then spoken replies, then full speech-to-speech ordering with the transcript and running bill shown on screen. A Keras network classifies the customer's intent from stemmed words (NLTK), and the menu (cost, ingredients, spiciness, calories) is handled as JSON with pandas. Common replies are pre-generated to cut speech delay. The Pi was set up and accessed over SSH and VNC.</p>
+    <p><span class="stat">99%</span> answer accuracy on the text model for menu enquiries.</p>
+    <div class="tags"><span>Python</span><span>Raspberry Pi 3 B+</span><span>TensorFlow / Keras</span><span>NLTK</span><span>Speech recognition</span><span>gTTS</span></div>
   </div>
 
   <footer>API keys are read from environment variables and are not stored in any repository.</footer>
