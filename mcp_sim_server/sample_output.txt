@@ -1,0 +1,12 @@
+== test_client.py run, 2026-12-16 11:46 ==
+tools: ['check_toolchain', 'run_simulation']
+iverilog: C:\iverilog\bin\iverilog.EXE
+vvp: C:\iverilog\bin\vvp.EXE
+[good design] -> PASS
+[buggy design] -> FAIL
+[syntax error] -> COMPILE_ERROR
+
+== Claude Code headless run (recorded 2026-12-16) ==
+Prompt: write a self-checking testbench for a 4-bit counter with sync reset, run it with sv-sim run_simulation against a correct and a buggy (saturating) counter.
+Correct counter: PASS. The testbench checked reset, 40 counts through wraparound, and a mid-count reset, and found no errors.
+Buggy saturating counter: FAIL. It stuck at 15 where 0 was expected (first at step 15), for 24 mismatches in total.
